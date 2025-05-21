@@ -38,11 +38,11 @@ Para llevar a cabo la práctica, se diseñó un sistema básico de control digit
 
 Por otro lado, nuestras condiciones de operación, fueron:
 
-> Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
+* Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
 
-> Lógica invertida: Aplicada para operar correctamente con el display de ánodo común.
+* Lógica invertida: Aplicada para operar correctamente con el display de ánodo común.
 
-> Tiempo de actualización: Cada dígito se muestra durante un segundo antes de pasar al siguiente, lo que permite una transición clara y visualmente comprensible entre los valores.
+*  Tiempo de actualización: Cada dígito se muestra durante un segundo antes de pasar al siguiente, lo que permite una transición clara y visualmente comprensible entre los valores.
 
 
 

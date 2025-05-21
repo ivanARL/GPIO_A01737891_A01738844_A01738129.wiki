@@ -152,6 +152,6 @@ Al ejecutar el programa, se espera que el display de 7 segmentos muestre de mane
 
 Durante la ejecución del programa, el display de 7 segmentos mostró correctamente los dígitos del 0 al F en secuencia, con una duración aproximada de un segundo entre cada transición. Cada segmento se iluminó de forma adecuada de acuerdo con la codificación definida, y no se observaron errores en la visualización ni en el comportamiento de los pines GPIO, esto evidencia que la conexión física entre la Raspberry Pi y el display fue exitosa, y que el código implementado funcionó conforme a lo esperado.
 
-[prueba:](https://youtube.com/shorts/2P-oFQCVSfc?feature=shared)
+[link de video demostrativo:](https://youtube.com/shorts/2P-oFQCVSfc?feature=shared)
 
 

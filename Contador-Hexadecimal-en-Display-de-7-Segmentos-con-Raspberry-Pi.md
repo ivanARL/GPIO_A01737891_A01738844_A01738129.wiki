@@ -1,4 +1,4 @@
-**Descripción:**
+## **Descripción:**
 
 En esta práctica se exploró el uso de los pines de propósito general (GPIO) de una Raspberry Pi configurados como salidas digitales, mediante la implementación de un contador ascendente de 0 a F en un display de 7 segmentos y el objetivo principal fue familiarizarse con la configuración y operación básica de los pines GPIO, además de demostrar cómo pueden utilizarse para controlar dispositivos externos mediante programación en Python.
 
@@ -6,7 +6,7 @@ Para ello, se definieron al menos siete pines GPIO como salidas digitales, conec
 
 Como parte de la evidencia de esta actividad, se documentó detalladamente la forma en la que se conectaron los elementos físicos del circuito, así como el código empleado para verificar la funcionalidad de cada uno de los 16 dígitos mostrados en el display.
 
-**Herramientas utilizadas:**
+## **Herramientas utilizadas:**
 
 * Raspberry Pi 
 
@@ -20,9 +20,9 @@ Como parte de la evidencia de esta actividad, se documentó detalladamente la fo
 
 * Fuente de alimentación (3.3V del GPIO)
 
-**Metodología**
+## **Metodología**
 
-## Para llevar a cabo la práctica, se diseñó un sistema básico de control digital mediante los pines GPIO de la Raspberry Pi, el procedimiento seguido fue el siguiente:
+### Para llevar a cabo la práctica, se diseñó un sistema básico de control digital mediante los pines GPIO de la Raspberry Pi, el procedimiento seguido fue el siguiente:
 
 1. Asignación de pines: Se definieron siete pines GPIO como salidas digitales, cada uno de ellos conectado directamente a un segmento del display de  segmentos (A a G).
 
@@ -36,7 +36,8 @@ Como parte de la evidencia de esta actividad, se documentó detalladamente la fo
 
 6. Salidas: Los pines GPIO envían señales digitales a los segmentos del display, determinando cuáles deben encenderse en cada momento.
 
-## Por otro lado, nuestras condiciones de operación, fueron:
+
+###  Por otro lado, nuestras condiciones de operación, fueron:
 
 * Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
 
@@ -44,7 +45,99 @@ Como parte de la evidencia de esta actividad, se documentó detalladamente la fo
 
 *  Tiempo de actualización: Cada dígito se muestra durante un segundo antes de pasar al siguiente, lo que permite una transición clara y visualmente comprensible entre los valores.
 
+## Análisis del código
+```python
+import RPi.GPIO as GPIO
+import time
+```
 
+Se importan las bibliotecas necesarias. RPi.GPIO permite controlar los pines GPIO desde Python, mientras que time se utiliza para manejar retardos en la visualización.
 
+***
 
+```python
+GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)
+```
+
+Se configura la numeración de pines en modo BCM, que hace referencia al número del pin según el procesador (y no al número físico de la placa). También se desactiva la advertencia de configuración repetida de pines.
+***
+```python
+pines = {'A': 17, 'B': 18, 'C': 27, 'D': 22, 'E': 23, 'F': 24, 'G': 25}
+```
+
+Se define un diccionario que asocia cada segmento del display con un pin GPIO específico. Estos pines serán utilizados como salidas digitales para controlar cada LED del display.
+
+***
+
+```python
+for pin in pines.values():
+	GPIO.setup(pin, GPIO.OUT)
+	GPIO.output(pin, GPIO.HIGH)
+```
+
+Cada pin definido es configurado como salida (GPIO.OUT) y se inicializa en estado alto (HIGH), lo cual corresponde a apagado en un display de ánodo común, donde el estado bajo (LOW) enciende el segmento.
+
+```python
+hex_seg = {
+    '0': [1,1,1,1,1,1,0],
+    '1': [0,1,1,0,0,0,0],
+    '2': [1,1,0,1,1,0,1],
+    '3': [1,1,1,1,0,0,1],
+    '4': [0,1,1,0,0,1,1],
+    '5': [1,0,1,1,0,1,1],
+    '6': [1,0,1,1,1,1,1],
+    '7': [1,1,1,0,0,0,0],
+    '8': [1,1,1,1,1,1,1],
+    '9': [1,1,1,1,0,1,1],
+    'A': [1,1,1,0,1,1,1],
+    'B': [0,0,1,1,1,1,1],
+    'C': [1,0,0,1,1,1,0],
+    'D': [0,1,1,1,1,0,1],
+    'E': [1,0,0,1,1,1,1],
+    'F': [1,0,0,0,1,1,1]
+}
+```
+Se crea un diccionario que contiene la representación binaria de cada dígito hexadecimal, cada valor es una lista de siete bits que indica qué segmentos deben encenderse (1) o apagarse (0) para mostrar el dígito correspondiente
+
+***
+```python
+def mostrar_digito(digito):
+	print("Mostrando:", digito)
+	pattern = hex_seg[digito]
+	for i, seg in enumerate(['A', 'B', 'C', 'D', 'E', 'F', 'G']):
+    	GPIO.output(pines[seg], GPIO.LOW if pattern[i] else GPIO.HIGH)
+	time.sleep(1)
+```
+
+Esta función toma un carácter como argumento (por ejemplo, '5' o 'B') y activa los segmentos necesarios para representarlo pero al ser un display de anodo comun se invierte la lógica, un 1 en el patrón se convierte en LOW para encender el segmento, al final, se espera un segundo para mantener el dígito visible antes de cambiar al siguiente.
+***
+
+```python
+def main():
+    try:
+        while True:
+            for digito in hex_seg:
+                mostrar_digito(digito)
+```
+La función main() inicia un ciclo infinito que recorre todos los valores del diccionario hex_seg, mostrando uno por uno de forma continua
+
+***
+```python
+	except KeyboardInterrupt:
+    	print("Programa interrumpido por el usuario.")
+	finally:
+    	for pin in pines.values():
+        	GPIO.output(pin, GPIO.HIGH)
+    	GPIO.cleanup()
+    	print("GPIO limpiado. Programa finalizado.")
+```
+Si el usuario interrumpe el programa (por ejemplo, con Ctrl + C), se muestra un mensaje y se asegura que todos los segmentos queden apagados. Finalmente, se libera la configuración de los pines GPIO con GPIO.cleanup(), una buena práctica para evitar conflictos futuros.
+
+***
+```python
+if __name__ == "__main__":
+	main()
+```
+Este fragmento asegura que la función main() solo se ejecute cuando el archivo se ejecuta directamente, no cuando es importado como módulo. Se corrigió correctamente la sintaxis con __name__ y __main__.
 

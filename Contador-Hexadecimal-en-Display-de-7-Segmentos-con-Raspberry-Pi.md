@@ -152,6 +152,10 @@ Al ejecutar el programa, se espera que el display de 7 segmentos muestre de mane
 
 Durante la ejecución del programa, el display de 7 segmentos mostró correctamente los dígitos del 0 al F en secuencia, con una duración aproximada de un segundo entre cada transición. Cada segmento se iluminó de forma adecuada de acuerdo con la codificación definida, y no se observaron errores en la visualización ni en el comportamiento de los pines GPIO, esto evidencia que la conexión física entre la Raspberry Pi y el display fue exitosa, y que el código implementado funcionó conforme a lo esperado.
 
+**Errores detectados y calibración:**
+
+Durante el desarrollo de la práctica, no se detectaron errores de conexión ni problemas en la codificación de los segmentos del display, se confirmó el uso adecuado de resistencias de 220Ω en cada segmento, lo cual es fundamental para proteger el display de posibles sobrecorrientes,además, fue necesario corregir un error de sintaxis en la línea if __name__ == "__main__" del código, ya que una escritura incorrecta impedía la ejecución del programa, esta corrección permitió que el script funcionara correctamente y que el contador se ejecutara sin interrupciones.
+
 [link de video demostrativo:](https://youtube.com/shorts/2P-oFQCVSfc?feature=shared)
 
 ## Conclusión:

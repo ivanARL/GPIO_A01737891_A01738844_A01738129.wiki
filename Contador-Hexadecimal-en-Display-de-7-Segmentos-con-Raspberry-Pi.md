@@ -154,4 +154,7 @@ Durante la ejecución del programa, el display de 7 segmentos mostró correctame
 
 [link de video demostrativo:](https://youtube.com/shorts/2P-oFQCVSfc?feature=shared)
 
+## Conclusión:
+El control de salidas digitales mediante los pines GPIO de la Raspberry Pi resulta ser un proceso directo y eficaz, especialmente en aplicaciones como el manejo de un display de 7 segmentos. Esta práctica permitió comprobar la importancia de considerar el tipo de display utilizado (ánodo o cátodo común), ya que de ello depende la lógica de activación de los segmentos, asimismo, se destacó la necesidad de validar correctamente las conexiones eléctricas y emplear resistencias limitadoras para evitar daños a los componentes electrónicos. 
+
 

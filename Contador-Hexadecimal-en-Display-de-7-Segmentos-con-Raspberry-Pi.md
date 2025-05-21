@@ -143,3 +143,15 @@ if __name__ == "__main__":
 ```
 Este fragmento asegura que la función main() solo se ejecute cuando el archivo se ejecuta directamente, no cuando es importado como módulo. Se corrigió correctamente la sintaxis con __name__ y __main__.
 
+## Resultados
+**Resultado esperado:**
+
+Al ejecutar el programa, se espera que el display de 7 segmentos muestre de manera secuencial todos los dígitos en notación hexadecimal, del 0 al F. Cada carácter debe permanecer visible durante un segundo antes de pasar al siguiente. Este comportamiento confirma la correcta configuración de los pines GPIO como salidas digitales, la activación adecuada de los segmentos mediante lógica invertida (por tratarse de un display de ánodo común), y la correcta implementación del retardo temporal entre dígitos.
+
+**Resultado obtenido:**
+
+Durante la ejecución del programa, el display de 7 segmentos mostró correctamente los dígitos del 0 al F en secuencia, con una duración aproximada de un segundo entre cada transición. Cada segmento se iluminó de forma adecuada de acuerdo con la codificación definida, y no se observaron errores en la visualización ni en el comportamiento de los pines GPIO, esto evidencia que la conexión física entre la Raspberry Pi y el display fue exitosa, y que el código implementado funcionó conforme a lo esperado.
+
+[prueba:](https://youtube.com/shorts/2P-oFQCVSfc?feature=shared)
+
+

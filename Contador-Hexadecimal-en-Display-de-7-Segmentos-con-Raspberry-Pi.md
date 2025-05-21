@@ -36,12 +36,12 @@ Para llevar a cabo la práctica, se diseñó un sistema básico de control digit
 
 6. Salidas: Los pines GPIO envían señales digitales a los segmentos del display, determinando cuáles deben encenderse en cada momento.
 
-1. Condiciones de operación
-1. Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
+`` Condiciones de operación``
+> 1. Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
 
-1. Lógica invertida: Aplicada para operar correctamente con el display de ánodo común.
+> 1. Lógica invertida: Aplicada para operar correctamente con el display de ánodo común.
 
-1. Tiempo de actualización: Cada dígito se muestra durante un segundo antes de pasar al siguiente, lo que permite una transición clara y visualmente comprensible entre los valores.
+> 1. Tiempo de actualización: Cada dígito se muestra durante un segundo antes de pasar al siguiente, lo que permite una transición clara y visualmente comprensible entre los valores.
 
 
 

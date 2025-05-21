@@ -6,6 +6,21 @@ Para ello, se definieron al menos siete pines GPIO como salidas digitales, conec
 
 Como parte de la evidencia de esta actividad, se documentó detalladamente la forma en la que se conectaron los elementos físicos del circuito, así como el código empleado para verificar la funcionalidad de cada uno de los 16 dígitos mostrados en el display.
 
+**Herramientas utilizadas:**
+
+* Raspberry Pi (modelo compatible con GPIO)
+
+* Display de 7 segmentos de ánodo común
+
+* Resistencias de 220Ω
+
+* Cables jumper y protoboard
+
+* Python 3 con biblioteca RPi.GPIO
+
+* Fuente de alimentación (3.3V del GPIO)
+
+
 
 
 

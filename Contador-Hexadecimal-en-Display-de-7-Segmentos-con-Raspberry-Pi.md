@@ -20,7 +20,7 @@ Como parte de la evidencia de esta actividad, se documentó detalladamente la fo
 
 * Fuente de alimentación (3.3V del GPIO)
 
-## **Metodología**
+## **Metodología:**
 
 **Para llevar a cabo la práctica, se diseñó un sistema básico de control digital mediante los pines GPIO de la Raspberry Pi, el procedimiento seguido fue el siguiente:**
 
@@ -45,7 +45,7 @@ Como parte de la evidencia de esta actividad, se documentó detalladamente la fo
 
 *  Tiempo de actualización: Cada dígito se muestra durante un segundo antes de pasar al siguiente, lo que permite una transición clara y visualmente comprensible entre los valores.
 
-## Análisis del código
+## Análisis del código:
 ```python
 import RPi.GPIO as GPIO
 import time
@@ -143,7 +143,7 @@ if __name__ == "__main__":
 ```
 Este fragmento asegura que la función main() solo se ejecute cuando el archivo se ejecuta directamente, no cuando es importado como módulo. Se corrigió correctamente la sintaxis con __name__ y __main__.
 
-## Resultados
+## Resultados:
 **Resultado esperado:**
 
 Al ejecutar el programa, se espera que el display de 7 segmentos muestre de manera secuencial todos los dígitos en notación hexadecimal, del 0 al F. Cada carácter debe permanecer visible durante un segundo antes de pasar al siguiente. Este comportamiento confirma la correcta configuración de los pines GPIO como salidas digitales, la activación adecuada de los segmentos mediante lógica invertida (por tratarse de un display de ánodo común), y la correcta implementación del retardo temporal entre dígitos.

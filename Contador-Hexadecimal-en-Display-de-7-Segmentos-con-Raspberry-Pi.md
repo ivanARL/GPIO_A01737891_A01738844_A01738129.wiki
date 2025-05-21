@@ -76,6 +76,8 @@ for pin in pines.values():
 	GPIO.output(pin, GPIO.HIGH)
 ```
 
+***
+
 Cada pin definido es configurado como salida (GPIO.OUT) y se inicializa en estado alto (HIGH), lo cual corresponde a apagado en un display de ánodo común, donde el estado bajo (LOW) enciende el segmento.
 
 ```python

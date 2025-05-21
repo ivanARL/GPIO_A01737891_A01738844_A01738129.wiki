@@ -36,8 +36,7 @@ Para llevar a cabo la práctica, se diseñó un sistema básico de control digit
 
 6. Salidas: Los pines GPIO envían señales digitales a los segmentos del display, determinando cuáles deben encenderse en cada momento.
 
-`` Condiciones de operación``
-***
+Por otro lado, nuestras condiciones de operación, fueron:
 
 > Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
 

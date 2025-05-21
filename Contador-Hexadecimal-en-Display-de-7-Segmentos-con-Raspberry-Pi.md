@@ -22,7 +22,7 @@ Como parte de la evidencia de esta actividad, se documentó detalladamente la fo
 
 **Metodología**
 
-Para llevar a cabo la práctica, se diseñó un sistema básico de control digital mediante los pines GPIO de la Raspberry Pi, el procedimiento seguido fue el siguiente:
+## Para llevar a cabo la práctica, se diseñó un sistema básico de control digital mediante los pines GPIO de la Raspberry Pi, el procedimiento seguido fue el siguiente:
 
 1. Asignación de pines: Se definieron siete pines GPIO como salidas digitales, cada uno de ellos conectado directamente a un segmento del display de  segmentos (A a G).
 
@@ -36,7 +36,7 @@ Para llevar a cabo la práctica, se diseñó un sistema básico de control digit
 
 6. Salidas: Los pines GPIO envían señales digitales a los segmentos del display, determinando cuáles deben encenderse en cada momento.
 
-Por otro lado, nuestras condiciones de operación, fueron:
+## Por otro lado, nuestras condiciones de operación, fueron:
 
 * Voltaje máximo por pin: 3.3 V (valor nominal de salida de los GPIO de la Raspberry Pi).
 
